@@ -16,7 +16,7 @@ Update this file when tooling, environments, or deployment procedures change.
 | Runtime | Bun | `1.4.4` in root `packageManager`, CI also uses Node 24 and Node 26.4.0 for build checks |
 | Core runtime | Effect | `4.1.0` catalog |
 | HTTP API server | Effect HttpApi | Effect platform |
-| Terminal UI | SolidJS with OpenTUI | `solid-js@1.9.17`, `@opentui/core@0.9.4` catalog |
+| Terminal UI | SolidJS with OpenTUI | `solid-js@1.9.17`, `@opentui/core@0.9.13` catalog |
 | Web app | SolidJS with SolidStart, Vite, and Tailwind | SolidStart `2.1.0`, Vite `7.3.7` catalog, Tailwind `4.1.11` catalog |
 | Desktop | Electron with electron-builder and electron-vite | Electron `44.9.1`, electron-builder `26.15.7`, electron-vite `6.0.0-beta.1` |
 | Website and docs | SolidStart site in `services/site` | Site pins Vite `8.2.4` |

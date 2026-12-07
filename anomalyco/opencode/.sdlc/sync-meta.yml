@@ -1,7 +1,7 @@
-agents_ref: c21886950f9287841ac4c46dee793f3437f88cc3
+agents_ref: 8bf95a57c08c1e9626b5c3fea1b4d74ae5273717
 agents_remote: https://github.com/tomzx/agents
-last_synced: 2026-11-23
-code_ref: 2002026a120fc2da9e1b35ab3337a1273c263d70
+last_synced: 2026-12-07
+code_ref: 71ef74d3ee612e3b8d37b08c395b9db54864efec
 code_index:
   "FEAT-0001-session-runtime":
     - packages/core/src/session/
