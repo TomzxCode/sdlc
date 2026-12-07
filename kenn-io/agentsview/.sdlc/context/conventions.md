@@ -29,18 +29,28 @@ internal/           Go packages
   poller/           Polling scheduler
   sessionwatch/     Session file watcher
   postgres/         PostgreSQL store and push sync
-  duckdb/           DuckDB store and push sync
   clickhouse/       ClickHouse store and push sync
   vector/           Semantic search and embeddings
   activity/         Activity aggregation engine
   insight/          AI-generated insights
-  recall/           Recall context ranking
+  recall/           Recall context ranking and corpus extraction
   mcp/              MCP server
   mcpdiscovery/     MCP server discovery
+  skills/           Bundled conversation-history guides
+  friction/         Friction pattern detection, digests, and issue filing
+  kata/             Kata issue tracker client
+  integrations/     Agent integration registry and setup
+  codexcloud/       Codex cloud job and account integration
+  imagetext/        Image text extraction and index
+  gittrailer/       Agent-Session git trailer parsing
   remotesync/       Remote sync (SSH, HTTP)
+  remotesource/     Filesystem and remote session sources
+  requestsign/      Request signing for hosted raw sync
   secrets/          Secret scanning
   signals/          Session health signals
-  skills/           Skill definitions
+  sessionmaterialize/ Restore original session files into a checkout
+  archivesource/    Archive source-link tracking
+  archivepush/      Session push-to-peer transport
   pricing/          Model pricing
   pricingrefresh/   Pricing data refresh
   cursorusage/      Cursor usage API client
@@ -63,16 +73,17 @@ internal/           Go packages
   storage/          Storage helpers
   chromehost/       Browser host helpers
   ctxio/            Context IO helpers
-  friction/         Session friction signals
   httputil/         HTTP helpers
   ingest/           S3 ingest
   serdejson/        JSON serialization helpers
   volumeid/         Volume identity helpers
+  worktree/         Git worktree resolution and mapping
   usagefacts/       Usage fact records
   timeutil/         Time parsing utilities
   jsonutil/         JSON helpers
   pathutil/         Filesystem path helpers
   stringutil/       String helpers including truncation
+  shellquote/       Shell quoting helpers
   fsevents/         macOS filesystem event watcher
   telemetry/        Anonymous telemetry
   update/           Self-update
@@ -89,6 +100,7 @@ frontend/           Svelte 5 SPA
   e2e/              Playwright E2E tests
   messages/         i18n message catalogs
 desktop/            Tauri desktop wrapper
+plugins/            Plugin packages (agentsview-memory)
 docs/               Documentation
 scripts/            Utility scripts
 ```

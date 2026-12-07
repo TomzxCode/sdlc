@@ -20,13 +20,17 @@
 
 | Event | Trigger | Key properties |
 |---|---|---|
-| daemon_active | Server startup and every 24 hours while the daemon runs | application=agentsview, version, commit, OS, CPU architecture, source=daemon, installation ID as DistinctId |
+| daemon_active | Server startup and every 24 hours while the daemon runs | application=agentsview, version, commit, OS, CPU architecture, source=daemon, install_age_hours, installation ID as DistinctId |
+| setup_finished | Agent setup flow completes | none |
 | app_opened | App surface opened | surface=web |
 | visit_ended | App visit ended | surface=web, duration_bucket (under_1m, 1_to_5m, 5_to_30m, over_30m) |
-| screen_viewed | Screen viewed (daily-claimed per screen) | screen (sessions, usage, activity, trends, recall, quality, pinned, trash, recent-edits, data, settings), surface=web |
+| screen_viewed | Screen viewed (daily-claimed per screen) | screen (sessions, usage, activity, trends, recall, quality, pinned, trash, recent-edits, friction, data, settings), surface=web |
 | search_run | Search executed | query_type (text, semantic, hybrid) |
+| search_empty | Search returns no results | none |
+| error_shown | An error surface is shown | kind (search, session, insight, analytics, export, other) |
+| sync_failed | A sync attempt fails | reason (request, sign_in_required, browser_extension, already_running, other) |
 | session_viewed | Session viewed | agent (per-agent type) |
-| export_run | Export executed | format (html, insight_html, csv, markdown_link, gist, insight_gist) |
+| export_run | Export executed | format (html, insight_html, friction_markdown, csv, markdown_link, gist, insight_gist) |
 | insight_generated | Insight generated | kind (per insight kind) |
 | analytics_viewed | Analytics page viewed | page (usage, activity, trends, quality) |
 

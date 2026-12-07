@@ -1,7 +1,7 @@
-agents_ref: 993718a297d6b3a4eff7755ef3c8ff5584129202
+agents_ref: 8bf95a57c08c1e9626b5c3fea1b4d74ae5273717
 agents_remote: https://github.com/tomzx/agents
-last_synced: 2026-10-13
-code_ref: 89ed5b800ebffc893f393d4e37b105cc8fc31947
+last_synced: 2026-12-07
+code_ref: 2b898a72d6fa3c7a038412b6f35b755688615412
 code_index:
   "p1-session-sync":
     - cmd/agentsview/session_sync.go
@@ -10,10 +10,15 @@ code_index:
     - internal/sessionwatch/
     - internal/poller/
     - internal/remotesync/
+    - internal/remotesource/
+    - internal/codexcloud/
+    - internal/ingest/
+    - internal/capture/
   "p2-full-text-search":
     - internal/db/search.go
     - internal/db/search_content.go
     - internal/db/cjk_fts_search.go
+    - internal/imagetext/
   "p3-semantic-search":
     - internal/vector/
     - cmd/agentsview/embeddings.go
@@ -25,14 +30,10 @@ code_index:
     - internal/cursorusage/
     - internal/money/
     - internal/signals/
-    - internal/friction/
     - internal/insight/
   "p5-postgresql-sync":
     - internal/postgres/
     - cmd/agentsview/pg.go
-  "p6-duckdb-mirror":
-    - internal/duckdb/
-    - cmd/agentsview/duckdb.go
   "p7-admin-operations":
     - internal/secrets/
     - internal/export/
@@ -40,7 +41,6 @@ code_index:
     - internal/update/
     - internal/config/
     - internal/artifact/
-    - internal/skills/
     - internal/chromehost/
     - cmd/agentsview/archive.go
     - cmd/agentsview/export.go
@@ -80,3 +80,22 @@ code_index:
     - internal/capture/
     - internal/ingest/
     - cmd/agentsview/raw_sync.go
+  "p14-friction-log":
+    - internal/friction/
+    - internal/kata/
+    - cmd/agentsview/friction.go
+    - cmd/agentsview/diagnostics.go
+    - cmd/agentsview/kata.go
+    - internal/server/huma_routes_friction.go
+    - internal/server/huma_routes_friction_issue.go
+    - internal/server/huma_routes_kata.go
+  "p15-agent-integrations":
+    - internal/skills/
+    - internal/gittrailer/
+    - internal/worktree/
+    - plugins/agentsview-memory/
+    - cmd/agentsview/agent_setup.go
+    - cmd/agentsview/memory.go
+    - cmd/agentsview/skills.go
+    - cmd/agentsview/git_trailer.go
+    - cmd/agentsview/doctor_memory.go
