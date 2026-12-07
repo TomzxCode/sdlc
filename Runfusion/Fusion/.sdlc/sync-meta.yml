@@ -1,7 +1,7 @@
-agents_ref: c21886950f9287841ac4c46dee793f3437f88cc3
+agents_ref: 8bf95a57c08c1e9626b5c3fea1b4d74ae5273717
 agents_remote: https://github.com/tomzx/agents
-last_synced: 2026-11-30
-code_ref: eb7eef49d5a0fe3e84e99be30e8ed9622a694e35
+last_synced: 2026-12-07
+code_ref: eaa4917a19a3dc31e2ce58f99538a0b1d435e5d3
 code_index:
   "p1-task-board-lifecycle":
     - packages/core/src/task-store

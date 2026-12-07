@@ -62,7 +62,7 @@ Command reference:
 | `full-suite.yml` | push to `main` | Non-blocking post-merge signal: four test shards, the dashboard curated-gate guard, the lifecycle-column ratchet drift check, the line-count audit, the engine slow tier, the pipeline smoke tier, the post-merge evidence gate, and the warm gate build cache |
 | `desktop-packaging.yml` | PR to `main`, skipped unless the diff touches the dependency or desktop closure | Advisory `electron-builder --dir` dependency-closure walk. It is not in the required set |
 | `desktop-windows.yml` | workflow_dispatch | Windows desktop build and signing, with an optional embedded-PostgreSQL smoke |
-| `mobile.yml` | workflow_dispatch | Builds the dashboard web bundle, then an iOS artifact from it |
+| `mobile.yml` | workflow_dispatch only (auto-trigger disabled) | Builds the dashboard web bundle, then an iOS IPA artifact on macOS and a debug Android APK on Ubuntu |
 | `agent-browser-install.yml` | PR to `main`, path-gated to the agent-browser pack surface | Packs the CLI and the `agent-browser` tarball, then installs them on each supported desktop OS |
 | `verify-elevated-restricted.yml` | workflow_dispatch, or push to `feature/win-elevated-no-user` or `fix/embedded-pg-encoding-auto-reinit` | Windows verification of the restricted-token PostgreSQL launch |
 | `release.yml` | tag `v*` or workflow_dispatch | Builds the CLI binaries (Linux x64 and arm64, macOS arm64, Windows x64), the desktop installers for Windows, macOS, and Linux, and the Android APK and AAB, then creates the GitHub Release |
