@@ -39,7 +39,7 @@
 | Term | Definition |
 |---|---|
 | Control plane | The Paperclip server + UI that orchestrates agents (as opposed to the execution services/adapters that run them). |
-| PGlite | Embedded PostgreSQL used as the dev default when `DATABASE_URL` is unset. |
+| Embedded PostgreSQL | The dev-default database backend (via `embedded-postgres`) when `DATABASE_URL` is unset; data lives under `~/.paperclip/instances/default/db` by default. |
 | Drizzle | The TypeScript ORM used for schema, migrations, and DB clients. |
 | Adapter plugin | An external adapter loaded dynamically via `~/.paperclip/adapter-plugins.json` (no hardcoded core imports). |
 | Context mode | Obsolete: `contextMode` appears only in UI test fixtures and a stale doc line, with no source in `packages/shared/src` or `server/src`. |
