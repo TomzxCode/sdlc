@@ -49,7 +49,6 @@ The problem it solves: when the entire workforce is AI agents, a to-do list is n
 - In-app announcements (versioned remote manifest, per-user dismissals)
 - External messaging channels and board chat (Discord, Slack, Teams, Telegram, GitHub, Photon iMessage, task-bound email, board concierge relay)
 - Company/task search (cross-entity search, extract endpoint, rate limiting, Search UI)
-- Smoke lab for integration testing of configured connections
 - Board web UI (dashboard, org chart, tasks, agents, approvals, costs, activity, secrets, skills, inbox, chat, cases, status, decisions, responsibilities, settings)
 
 **Out of scope (V1):**
