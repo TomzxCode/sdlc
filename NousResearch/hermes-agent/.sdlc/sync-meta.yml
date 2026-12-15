@@ -1,7 +1,7 @@
-agents_ref: 8bf95a57c08c1e9626b5c3fea1b4d74ae5273717
+agents_ref: bcefe0967bc0261bd07a673beb1619751a673501
 agents_remote: https://github.com/tomzx/agents
-last_synced: "2026-12-07"
-code_ref: 4d1f09966b885e1e15b9f0a9de35c3fd17d5fe1d
+last_synced: "2026-12-15"
+code_ref: 9cabe6c1cb23e6ddf6c89d24201887e165b25edd
 code_index:
   "p1-core-agent":
     - run_agent.py

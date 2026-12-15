@@ -40,7 +40,7 @@ flowchart TB
 | Model Tools (model_tools.py) | Orchestration layer — tool discovery, schema collection, handle_function_call() dispatch, gating, MCP integration, approval gates | Python |
 | Provider Registry (providers/) | `ProviderProfile` ABC and lazy registry; provider profiles live as plugins under plugins/model-providers/ and feed auth, model listing, routing and transport kwargs across the codebase | Python |
 | Gateway Runner (gateway/run.py) | Async runtime for all messaging platforms — session lifecycle, stream dispatch, approval flow, slash command dispatch, structured as a facade with run_*.py siblings | Python, asyncio |
-| Platform Adapters (gateway/platforms/ + plugins/platforms/) | Base adapter ABC, shared ingress helpers, and some in-tree adapters (Signal, webhook, API server, Weixin, WhatsApp Cloud, etc.) stay in gateway/platforms/, while the 26 canonical per-platform adapters (Telegram, Discord, Slack, Matrix, email, SMS, etc.) live under plugins/platforms/ | Python |
+| Platform Adapters (gateway/platforms/ + plugins/platforms/) | Base adapter ABC, shared ingress helpers, and some in-tree adapters (webhook, API server, Weixin, WhatsApp common) stay in gateway/platforms/, while the 21 per-platform adapter plugins (Telegram, Discord, Slack, Matrix, email, SMS, etc.) live under plugins/platforms/ | Python |
 | TUI Frontend (ui-tui/) | Ink (React) terminal UI with composer, transcript, session picker, slash commands | TypeScript, Ink, React |
 | TUI Gateway (tui_gateway/) | Python JSON-RPC backend over stdio serving the TUI frontend | Python |
 | Electron Desktop (apps/desktop/) | Standalone Electron desktop app with its own React composer and slash-command pipeline | TypeScript, Electron, React, nanostores |
