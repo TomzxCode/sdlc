@@ -1,10 +1,10 @@
 # SDLC Sync Metadata
 # Tracks which version of agents was used for the last sync.
 # Used by sync-sdlc to detect process/template changes and migrate existing files.
-agents_ref: c21886950f9287841ac4c46dee793f3437f88cc3
+agents_ref: bcefe0967bc0261bd07a673beb1619751a673501
 agents_remote: https://github.com/tomzx/agents
-last_synced: "2026-11-23"
-code_ref: 78d2f2e70746109224aa6b3a0cf998327ceeeda4
+last_synced: "2026-12-15"
+code_ref: 46fbdf08708821dd9400436513c9dd670741b630
 code_index:
   "p1-gateway-server":
     - src/gateway/
