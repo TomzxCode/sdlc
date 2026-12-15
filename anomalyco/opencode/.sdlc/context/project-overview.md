@@ -22,7 +22,7 @@ Users interact with it through a terminal UI, a web and desktop app, a headless 
 
 **In scope:**
 - A durable, replayable session runtime with prompt admission, model calls, compaction, and instruction deltas.
-- Multiple frontends: terminal UI (TUI), web app, and Electron desktop app.
+- Multiple frontends: terminal UI (TUI), a headless web server UI, and a native desktop app (Rust/Rune in `packages/desktop`).
 - A headless HTTP API server exposing project, session, message, config, and event routes.
 - An LLM provider layer with a model catalog, provider adapters in `packages/ai`, and a Claude Agent provider built into `packages/core`.
 - Policy evaluation for providers, tools, integrations, MCP servers, skills, plugins, and web search, with organization-managed statements delivered by OpenCode Console.

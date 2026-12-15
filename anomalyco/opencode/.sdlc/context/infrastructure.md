@@ -18,7 +18,7 @@ Update this file when tooling, environments, or deployment procedures change.
 | HTTP API server | Effect HttpApi | Effect platform |
 | Terminal UI | SolidJS with OpenTUI | `solid-js@1.9.17`, `@opentui/core@0.9.13` catalog |
 | Web app | SolidJS with SolidStart, Vite, and Tailwind | SolidStart `2.1.0`, Vite `7.3.7` catalog, Tailwind `4.1.11` catalog |
-| Desktop | Electron with electron-builder and electron-vite | Electron `44.9.1`, electron-builder `26.15.7`, electron-vite `6.0.0-beta.1` |
+| Desktop | Native Rust/Rune workspace in `packages/desktop` (desktop, web, and installer apps) | Cargo workspace, Rust toolchain in `packages/desktop/rust-toolchain.toml` |
 | Website and docs | SolidStart site in `services/site` | Site pins Vite `8.2.4` |
 | Storage | SQLite with Drizzle and `@effect/sql-sqlite-bun` or `@effect/sql-sqlite-node` | Drizzle `1.0.0-rc.5-169397b`, Effect SQL `4.1.0` |
 | Deployed services | Cloudflare Workers built with `cf` or Wrangler | Pinned CLIs under `.github/release/` |
@@ -35,14 +35,14 @@ Update this file when tooling, environments, or deployment procedures change.
 | TypeScript native | CI type check used by publish and checks | `bun run typecheck:tsc` from root |
 | Combined check | Canonical full lint and type check | `bun run check` from root |
 | Bun test | Unit tests | `bun turbo test` from root or `bun test` from a package directory |
-| Playwright | Browser e2e and component tests | `bun --cwd packages/app test:e2e:built`, `bun --cwd packages/app test:components` |
+| Playwright | Browser e2e and component tests (only when the corresponding package exists in the checkout) | Run the package-local Playwright script from that package directory |
 | Husky | Git hooks | Installed by the root `prepare` script |
 | Nix | Reproducible dev shell and packages | `nix develop`, `nix build .#opencode`, `nix build .#opencode-desktop` |
 | Docker | CLI container image | `packages/cli/Dockerfile` uses prebuilt baseline musl binaries |
 
 - Root workspaces are `packages/*`, `packages/plugins/*`, `services/*`, and `packages/data/*`.
-- Root dev entry points are `dev`, `dev:live`, `dev:vite`, `dev:vite:live`, `dev:desktop`, `dev:web`, and `dev:site`.
-- For live local UI work, run the backend with `bun dev serve --port 4096` and the app with `bun --cwd packages/app dev -- --port 4444`.
+- Root dev entry points are `dev`, `dev:live`, `dev:vite`, `dev:vite:live`, `dev:desktop`, and `dev:site`.
+- For live TUI work, run `bun dev serve --port 4096` and connect with `bun run dev:live` (or `bun run dev` for local server mode). For the desktop/web Rune app, run commands from `packages/desktop` per `packages/desktop/AGENTS.md`.
 - Tests must run from package directories or through Turbo from root.
 - The root `test` script exits 1 with `do not run tests from root`.
 
@@ -134,9 +134,9 @@ The repository has 19 workflow files in `.github/workflows/`.
 |---|---|---|
 | Compiled service lifecycle | `bun run script/build.ts --single --skip-install` then `bun run script/service-smoke.ts` from `packages/cli` | Service election, registration, readiness, auth, web UI assets, MCP socket, plugin watcher, stop, and cleanup |
 | Node build lifecycle | `bun run script/build-node.ts --single --skip-install --outdir=dist/node` then `bun run script/service-smoke.ts --node` from `packages/cli` | Same service contract for the Node build |
-| App e2e | `bun --cwd packages/app test:e2e:built --shard=1/2` and `--shard=2/2` | Built web app against the production build |
-| Service worker | `bunx playwright test --config e2e/service-worker/playwright.config.ts` from `packages/app` | Precache and upgrade behavior |
-| Components | `bun --cwd packages/session-ui test:components` and `bun --cwd packages/app test:components` | Component behavior on mounted stories |
+| App e2e | Package-local Playwright e2e script when a web app package is present | Built web app against the production build |
+| Service worker | Package-local Playwright service-worker config when present | Precache and upgrade behavior |
+| Components | Package-local component test scripts when present | Component behavior on mounted stories |
 | Generated contracts | `bun run check:generated` in `packages/client` and `packages/protocol` | Generated client and OpenAPI document freshness |
 
 ## Hosting
