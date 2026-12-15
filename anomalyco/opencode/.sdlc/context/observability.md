@@ -13,7 +13,7 @@ Update it when the monitoring stack changes.
 | Logging | Effect Logger with local file output and optional OTLP log export | In use |
 | Tracing | Effect spans exported through OpenTelemetry OTLP HTTP | In use, opt in by endpoint |
 | Profiling | No profiler integration found | Not configured |
-| Errors | Sentry in the web app and desktop renderer | In use when a DSN is configured |
+| Errors | Sentry in legacy web surfaces when configured (package-specific) | In use when a DSN is configured; not wired in `packages/desktop` Rust app in this checkout |
 
 ## Instrumentation libraries
 
@@ -24,8 +24,8 @@ Update it when the monitoring stack changes.
 | `@effect/opentelemetry`, `@opentelemetry/api`, `@opentelemetry/context-async-hooks`, `@opentelemetry/exporter-trace-otlp-http`, `@opentelemetry/sdk-trace-base` | Tracing | NodeSdk layer in `packages/util/src/observability/otlp.ts` uses `BatchSpanProcessor` and `OTLPTraceExporter` with endpoint and headers from environment variables |
 | `@opentelemetry/api-logs`, `@opentelemetry/sdk-logs`, `@opentelemetry/sdk-metrics`, `@opentelemetry/sdk-trace-node`, `@opentelemetry/resources` | Tracing, metrics | Declared in `packages/util/package.json`; no direct imports in the util source in this checkout |
 | Effect `Metric` | Metrics | `opencode_session_websocket_events_total` counter in `packages/core/src/session/model-transport.ts`; no reader or exporter configured |
-| `@sentry/solid` in `packages/app` and `packages/desktop` | Errors | Initialized in the web entry and desktop renderer startup when `VITE_SENTRY_DSN` is set |
-| `@sentry/vite-plugin` in `packages/app` | Errors, build | Uploads source maps when `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, and `SENTRY_PROJECT` are set, then deletes uploaded maps |
+| `@sentry/solid` (web app packages when present) | Errors | Initialized in web entry startup when `VITE_SENTRY_DSN` is set |
+| `@sentry/vite-plugin` (web app packages when present) | Errors, build | Uploads source maps when `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, and `SENTRY_PROJECT` are set, then deletes uploaded maps |
 
 ## Log aggregation
 
@@ -72,21 +72,16 @@ Update it when the monitoring stack changes.
 
 - No dedicated `/health`, `/ready`, or `/ping` endpoint was found in `packages/server/src` or `packages/protocol/src`.
 - The server reports startup state as `starting`, `ready`, `stopping`, or `failed` in `packages/server/src/service-status.ts` and gates API traffic until it is ready.
-- Clients probe `GET /api/info` for server health, see `packages/app/src/runtime/server/health-machine.ts`.
+- Clients probe `GET /api/info` for server health. Web client health probing lives in web app packages when present.
 - `/openapi.json` serves the HTTP contract.
 - There is no separate readiness versus liveness split.
 
 ## Error tracking
 
-- Sentry covers the web frontend and desktop renderer through `@sentry/solid`.
-- `packages/app/src/entry.tsx` initializes Sentry when `VITE_SENTRY_DSN` is set.
-- Web environment defaults to `VITE_SENTRY_ENVIRONMENT` or Vite mode, and release defaults to `web@<package version>`.
-- The web scope tags events with platform `web` and filters out Breadcrumbs, plus GlobalHandlers on the production channel.
-- `packages/app/src/app.tsx` reports caught errors with `Sentry.captureException`.
-- `packages/app/src/shell/errors/error.tsx` checks `Sentry.isEnabled` and offers user error reporting through `captureException`.
-- `packages/desktop/src/renderer/startup/sentry.ts` initializes Sentry for the renderer with platform tag `desktop` and release `desktop@<version>`, and `index.tsx` calls it without awaiting.
-- `.github/workflows/release.yml` supplies `VITE_SENTRY_DSN` and release metadata for desktop builds.
-- No server side Sentry DSN or server SDK was found in the checked paths.
+- Sentry is used by web-facing packages when they are present in a checkout (for example `@sentry/solid` and Vite plugin integrations).
+- This checkout does not contain `packages/app`; do not assume those frontend entry files exist here.
+- The Rust/Rune desktop app under `packages/desktop` has no Sentry dependency in its Cargo workspace.
+- No server-side Sentry DSN or server SDK was found in the checked paths.
 
 ## Product analytics
 

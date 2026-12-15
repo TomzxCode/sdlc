@@ -7,38 +7,40 @@ status: done
 
 ## Scope
 
-Web application frontend, Electron desktop app, shared UI components, and session UI components.
+Native desktop app (`packages/desktop`), web entry (`packages/desktop/apps/web`), and shared UI components (`packages/ui`) as present in this checkout.
 
 ## Unit Tests
 
 | ID | Description | Input | Expected Output |
 |---|---|---|---|
-| TC-1 | Web app component renders | Route path | Component mounted |
-| TC-2 | Session UI renders messages | Message data | Markdown rendered correctly |
-| TC-3 | Desktop app main process | App start | Window created |
+| TC-1 | UI package component tests (when present) | Component props/state | Expected render/behavior |
+| TC-2 | Desktop workspace guardrails | `packages/desktop` scripts | Checks pass |
+| TC-3 | Desktop build smoke | Desktop/web build commands | Build succeeds |
 
 ## Integration Tests
 
 | ID | Description | Preconditions | Expected Outcome |
 |---|---|---|---|
-| TC-4 | Web app connects to server | Server running | API calls succeed |
-| TC-5 | Desktop auto-updater | New version available | Update prompt shown |
+| TC-4 | Desktop connects to server | Server running | Session data loads and actions work |
+| TC-5 | Web entry connects to server | Server running and web build served | Session data loads and actions work |
 
 ## End-to-End Tests
 
 | ID | Description | Steps | Expected Outcome |
 |---|---|---|---|
-| TC-6 | Full session flow in web app | Create session, send message, view response | End-to-end success |
+| TC-6 | Core session flow in desktop app | Launch app, open session, send prompt | Prompt/response flow works |
 
 ## Coverage Matrix
 
 | Requirement | Test Cases |
 |---|---|
-| FR-01 | TC-1 |
-| FR-03 | TC-4 |
-| FR-04 | TC-5 |
+| FR-01 | TC-4, TC-5, TC-6 |
+| FR-02 | TC-3, TC-6 |
+| FR-03 | TC-3 |
+| FR-04 | TC-2 |
+| FR-05 | TC-6 |
 
 ## Test Files
 
-- `packages/app/test/` (browser and unit tests)
-- `packages/app/e2e/` (Playwright E2E tests)
+- `packages/ui/` package tests (when present in checkout)
+- `packages/desktop/scripts/guardrails.*` and desktop build scripts (workspace verification; no automated test suite by policy)

@@ -11,8 +11,8 @@ Thin clients (CLI, TUI, web, desktop, and SDK) compose on top of that runtime th
 flowchart LR
     CLI["CLI packages/cli"]
     TUI["TUI packages/tui"]
-    WEB["Web app packages/app"]
-    DESK["Desktop packages/desktop"]
+    WEB["Web app packages/desktop/apps/web"]
+    DESK["Desktop app packages/desktop/apps/desktop"]
     SDK["SDK packages/sdk"]
     CLIENT["Generated client packages/client"]
     PROTO["Protocol HttpApi packages/protocol"]
@@ -222,11 +222,10 @@ erDiagram
 | `packages/codemode` | Confined code execution runtime: schema-described tools and sandbox limits | Effect, TypeScript |
 | `packages/tui` | Terminal UI implementation, including the mini variant and built-in feature plugins | SolidJS, OpenTUI |
 | `packages/theme` | TUI theme definitions and palettes | TypeScript |
-| `packages/app` | Web UI shell and SolidStart runtime, including the GUI plugin host | SolidJS, Tailwind, Vite |
+| `packages/desktop` | Native desktop and browser app workspace (Rune/Rust), including `apps/desktop` and the web entry at `apps/web` | Rust, Rune, WebGPU |
 | `packages/ui` | Shared web component library (icons, navigation, themes) | SolidJS |
-| `packages/session-ui` | Reusable session timeline and message components | SolidJS |
-| `packages/desktop` | Native desktop app wrapping the web UI, with the main-process GUI plugin host | Electron |
-| `packages/gui-plugins` | Built-in desktop and web feature plugins (terminal, review, files, browser, SSH, updater) on the GUI plugin SDK | TypeScript |
+| `packages/ui` | Shared web component library (icons, themes, forms, layout) | SolidJS |
+| `packages/desktop` | Native desktop and web app workspace (Rune/Rust) with shared crates, apps, and packaging scripts | Rust, Rune, WebGPU |
 | `packages/plugin` | Source for `@opencode/plugin`: authoring runtime, TUI built-ins, and the GUI plugin SDK under `src/gui/` | TypeScript |
 | `packages/plugin-browser` | Desktop browser plugin (tabs, CDP, snapshot tools) via CodeMode | TypeScript |
 | `packages/latex`, `packages/merman` | TUI code-block renderer plugins (LaTeX/math, Mermaid diagrams) | TypeScript |

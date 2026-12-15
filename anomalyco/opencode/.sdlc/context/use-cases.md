@@ -18,7 +18,7 @@ deliberate non-goals under "Out of scope".
 | ID | Use case | Actor | Description |
 |---|---|---|---|
 | UC-1 | Get interactive coding help in the terminal | Developer | The developer launches `opencode` or `opencode mini` from `packages/cli`, switches between the build and plan agents, and iterates with the session runtime in `packages/core/src/session`. |
-| UC-2 | Get coding help in a browser or native app | Developer | The developer uses the `packages/app` web UI through `opencode serve` or `opencode pair`, or the `packages/desktop` Electron app, with shared timeline components from `packages/session-ui`. |
+| UC-2 | Get coding help in a browser or native app | Developer | The developer uses the web UI served by `opencode serve` (built from `packages/desktop/apps/web`) or the native desktop app in `packages/desktop` (Rust/Rune), which share runtime UI crates under `packages/desktop/crates`. |
 | UC-3 | Automate coding tasks from scripts and pipelines | Developer, Operator | The developer runs `opencode run` with a prompt and the `--model`, `--agent`, `--format`, `--session`, and `--continue` flags, or drives the HTTP API through `opencode api` for scripting and CI. |
 | UC-4 | Use the right model for a task without vendor lock-in | Developer | The developer discovers models with `opencode models`, connects accounts with `opencode auth login/logout/list`, and uses the provider clients in `packages/ai` with the models.dev catalog. |
 | UC-5 | Keep a coding conversation across restarts and branches | Developer | The developer creates, resumes, forks, archives, and searches sessions through the `session` and `message` API groups and the durable inbox and message rows in `packages/core/src/session`. |

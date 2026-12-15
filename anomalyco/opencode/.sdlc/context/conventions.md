@@ -19,7 +19,7 @@
 - HTTP API implementation lives in `packages/server/src/` (per-domain `handlers/`); the public contract lives in `packages/protocol/src/` (HttpApi groups).
 - Shared Effect Schemas live in `packages/schema`; LLM provider clients live in `packages/ai`.
 - Generated clients live in `packages/client`; `packages/sdk` composes Client, Core, and Server.
-- Plugin API lives in `packages/plugin`; TUI code lives in `packages/tui`; shared web UI shell in `packages/app`; Electron wrapping in `packages/desktop`; session components in `packages/session-ui`.
+- Plugin API lives in `packages/plugin`; TUI code lives in `packages/tui`; shared web UI components live in `packages/ui`; the native desktop and browser app lives in `packages/desktop` (Rust/Rune workspace).
 - Canonical session specs live under `specs/v2/`; the full Session Core contract also lives in `AGENTS.md`.
 - Project-specific opencode config and built-in agents/tools/skills live under `.opencode/`.
 - Deployment configuration lives with each service (`services/*/cloudflare.config.ts` or `wrangler.jsonc`); CI under `.github/workflows/`.
@@ -57,7 +57,7 @@
 - Avoid mocks; do not use `globalThis.*` unless it is the only option.
 - Test the actual implementation; do not duplicate logic in tests.
 - Tests cannot run from the repo root (guard: `do-not-run-tests-from-root`); run them from package directories such as `packages/core`.
-- Before writing or changing tests, read the matching skill in `.opencode/skills`: `unit-tests` for Bun tests, `tui-tests` for OpenTUI renderer tests, `app-e2e-tests` for Playwright in `packages/app/e2e`, or `component-tests` for Playwright on stories in `packages/stories`.
+- Before writing or changing tests, read the matching skill in `.opencode/skills`: `unit-tests` for Bun tests, `tui-tests` for OpenTUI renderer tests. For Playwright or component-test packages, follow the local package instructions when those packages exist in the checkout.
 - For live TUI checks, run `bun run dev:live [directory]` from a development worktree. It uses the elected background server and the `dev` TUI storage channel.
 - For live desktop diagnostics, attach Playwright with `chromium.connectOverCDP(endpoint, { noDefaults: true })` and do not emulate color scheme or reduced motion on the live window unless requested.
 

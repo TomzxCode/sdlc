@@ -7,23 +7,26 @@ status: done
 
 ## Overview
 
-`packages/app` provides the shared SolidJS web UI consumed by both the browser experience and the Electron desktop shell.
-`packages/desktop` wraps that UI, bundles a local server, and produces cross-platform installers via its build/package scripts.
+`packages/desktop` is a self-contained Rust/Rune workspace that contains the native desktop app, the browser/web entry, shared crates, and platform packaging scripts.
+The desktop binary and web entry share runtime crates.
+`packages/ui` remains a shared web component library in the monorepo.
 
 ## Architecture
 
 ```
-Browser ──▶ web app (packages/app, SolidJS + Vite + Tailwind)
-                 │ shared components (packages/ui)
-Electron shell (packages/desktop) ── wraps ──▶ web app
-                 │
-                 ▼
-          local OpenCode server
+Desktop app (packages/desktop/apps/desktop, Rune)
+    |
+    +-- shared runtime crates (packages/desktop/crates/*)
+    |
+    +-- web entry (packages/desktop/apps/web, WebGPU/wasm)
+
+Both connect to the OpenCode server API (packages/server)
 ```
 
 ## Data Models
 
-The apps consume server-projected `Message`/`Part` and config shapes; they hold no durable model beyond local UI/session view state.
+The apps consume server-projected session/message/config shapes.
+Local UI state is managed by the desktop workspace; no separate web-app-owned durable schema is defined in this checkout.
 
 ## API Contracts
 
@@ -34,23 +37,23 @@ The apps consume the HTTP API (see FEAT-0006).
 ### Desktop launch
 
 ```
-Electron main -> start local server (default port 4096)
-Electron -> load web app (bundled or dev server)
-web app -> connect to local server -> render sessions
+Native app starts -> loads Rune UI and persisted local state
+UI connects to configured/local server -> renders sessions
+User actions call server APIs and native platform integrations
 ```
 
 ## Technical Decisions
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| Shared UI | `packages/app` + `packages/ui` | Single component library across web and desktop |
-| Desktop shell | Electron | Cross-platform native packaging with a web UI |
-| Dev workflow | Web dev server hot-reloads independent of core server | Faster UI iteration |
+| Desktop implementation | Rust/Rune workspace in `packages/desktop` | Native performance and shared desktop/web runtime |
+| Web entry | `packages/desktop/apps/web` | Reuse desktop runtime in browser/WebGPU context |
+| Shared web primitives | `packages/ui` | Reusable SolidJS component library for web surfaces |
 
 ## Risks and Unknowns
 
-1. Auto-update cadence and mechanism across macOS, Windows, and Linux are not fully specified here.
-2. Parity between graphical and TUI capabilities must be maintained as features land.
+1. Desktop capability parity across macOS, Windows, Linux, and web entry varies by platform integration.
+2. This checkout has no legacy `packages/app` or `packages/session-ui` packages; older SDLC references to them are historical.
 
 ## Out of Scope
 
