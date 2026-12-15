@@ -36,7 +36,7 @@ Update this file when tooling, environments, or deployment procedures change.
 | uv / pm | Python package management and locking | After editing `pyproject.toml`, run `hermes pm lock` and commit `uv.lock`; never mutate a Hermes environment with raw pip/uv |
 | pnpm | JS workspace installs and scripts | `pnpm install --frozen-lockfile` at repo root (pnpm pin in `pm/lock.json`); every workspace script runs via `pnpm run ...` |
 | ruff | Python linting and formatting | `ruff check .` / `ruff format .` via the pinned ci-tools env; `python scripts/check` runs every blocking check (config `ruff.toml`, rules include `PLW1514`, `ASYNC210/220/221/251`) |
-| ty | Python type checking | Pinned `ty==0.0.89` in `[dependency-groups] dev`, run advisory via `lint.yml` |
+| ty | Python type checking | Pinned `ty==1.1.0` in `[dependency-groups] dev`, run advisory via `lint.yml` |
 | pytest | Python testing (canonical runner required) | `scripts/run_tests.sh` (per-file subprocess isolation, `TZ=UTC`, hermetic env) |
 | vitest | JS testing (TUI, desktop, web, tests-js) | `pnpm run test` per workspace (`vitest run`, version `4.1.12`) |
 | tsc | JS type checking | `pnpm run typecheck` per workspace |

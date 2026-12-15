@@ -5,7 +5,7 @@
 
 | ID | Use case | Actor | Description |
 |---|---|---|---|
-| UC-1 | Converse with a persistent personal assistant from any surface | Individual user | The same agent core runs across CLI, TUI, Electron desktop, web dashboard, ACP editors, and a messaging gateway with 25+ platform adapters including Telegram, Discord, Slack, Signal, and WhatsApp, with cross-platform conversation continuity and voice memo transcription. |
+| UC-1 | Converse with a persistent personal assistant from any surface | Individual user | The same agent core runs across CLI, TUI, Electron desktop, web dashboard, ACP editors, and a messaging gateway with platform adapters including Telegram, Discord, Slack, Signal, and WhatsApp, with cross-platform conversation continuity and voice memo transcription. |
 | UC-2 | Recall past conversations and accumulated knowledge across sessions | Individual user | Full-text FTS5 session search with LLM summarization, agent-curated memory with periodic nudges, autonomous skill creation and self-improvement, and Honcho dialectic user modeling preserve context between sessions. |
 | UC-3 | Execute real terminal and browser actions through the agent | Power user | Six built-in terminal backends (local, Docker, SSH, Modal, Daytona, and Vercel Sandbox) plus plugin backends such as Singularity/Apptainer and browser automation let the agent run commands, manipulate files, and drive the web on the user's behalf. |
 | UC-4 | Automate recurring work on a schedule | Individual user | The built-in cron scheduler accepts natural-language schedules and delivers results unattended to any messaging platform, covering daily reports, nightly backups, and weekly audits. |
