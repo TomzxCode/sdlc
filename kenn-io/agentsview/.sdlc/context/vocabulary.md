@@ -46,6 +46,9 @@
 | tool call | An invocation of a tool or function by the AI agent during a session |
 | usage event | A record of token consumption during a session or portion of a session |
 | worktree | A git working tree (main or linked checkout) used with mapping rules to attribute sessions to projects |
+| T3 Code | An agent harness whose local database can be read to link threads to agent sessions |
+| xAI usage | Usage data collected from xAI provider endpoints for cost/usage reporting |
+
 
 ## Technical Terms
 

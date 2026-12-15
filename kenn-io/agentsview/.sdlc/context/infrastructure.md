@@ -4,18 +4,18 @@
 
 | Component | Technology | Version |
 |---|---|---|
-| Language | Go | 1.27.4 |
+| Language | Go | 1.27.5 |
 | Module | go.kenn.io/agentsview | N/A (version from git describe via ldflags) |
 | HTTP API framework | Huma v2 (OpenAPI 3.1) | v2.41.0 |
 | CLI framework | cobra | v1.10.2 |
 | Primary database | SQLite via mattn/go-sqlite3, CGO, FTS5 build tag | v1.14.53 |
 | Vector search bindings | sqlite-vec via go.kenn.io/kit vector package | asg017 bindings v0.1.6 |
 | PostgreSQL driver | pgx/v5 (optional push sync target, pgvector pg16 in tests) | v5.13.0 |
-| ClickHouse driver | clickhouse-go/v2 (optional remote mirror) | v2.51.0 |
-| S3 discovery | aws-sdk-go-v2 S3 client | v1.116.0 |
-| AI tool integration | MCP Go SDK | v1.8.0 |
-| Shared runtime helpers | go.kenn.io/kit (config, telemetry, vector, backend helpers) | v0.66.0 |
-| Kata integration | go.kenn.io/kata | v0.24.0 |
+| ClickHouse driver | clickhouse-go/v2 (optional remote mirror) | v2.52.0 |
+| S3 discovery | aws-sdk-go-v2 S3 client | v1.117.1 |
+| AI tool integration | MCP Go SDK | v1.9.0 |
+| Shared runtime helpers | go.kenn.io/kit (config, telemetry, vector, backend helpers) | v0.68.1 |
+| Kata integration | go.kenn.io/kata | v0.27.0 |
 | Frontend framework | Svelte | 5.57.3 |
 | Frontend toolchain | Vite+ via vp CLI (Vite, Rolldown, Vitest, Oxlint, Oxfmt) | vite-plus 1.8.0, Node ^24.22.1 or >=26.12.1 |
 | Frontend i18n | Paraglide JS with localStorage strategy | See frontend/package.json |
