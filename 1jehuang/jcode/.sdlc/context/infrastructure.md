@@ -4,14 +4,14 @@
 
 | Component | Technology | Version |
 |---|---|---|
-| Language | Rust | Edition 2024, package jcode 0.99.0 |
+| Language | Rust | Edition 2024, package jcode 1.8.0 |
 | Client SDK | TypeScript | sdk/typescript, published to npm as `@1jehuang/jcode-sdk` 1.2.0 |
 | SDK runtime packages | npm platform packages | sdk/npm, `@1jehuang/jcode-<platform>` 1.2.0, installed as optionalDependencies of the SDK |
 | Mobile client | Swift | ios/ (JCodeKit plus JCodeMobile) |
 | Telemetry store | SQL via Cloudflare D1 | telemetry-worker, D1 `jcode-telemetry` plus R2 and six Analytics Engine datasets, 31 migrations |
 | Installers | Bash and PowerShell | scripts/install.sh and scripts/install.ps1, published at https://jcode.sh/install and https://jcode.sh/install.ps1 |
 | Distribution | GitHub Releases plus package managers | 9 platform assets with SHA256SUMS and release-provenance.json, npm SDK and runtime packages, Homebrew tap, AUR |
-| Workspace | Cargo workspace | 88 crates under crates/ plus root |
+| Workspace | Cargo workspace | 95 crate directories under crates/ plus root (119 workspace members including the root package and test/utility members) |
 
 ## Development tooling
 
