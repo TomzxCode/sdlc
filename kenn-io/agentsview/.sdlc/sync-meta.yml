@@ -1,9 +1,11 @@
-agents_ref: 8bf95a57c08c1e9626b5c3fea1b4d74ae5273717
+agents_ref: bcefe0967bc0261bd07a673beb1619751a673501
 agents_remote: https://github.com/tomzx/agents
-last_synced: 2026-12-07
-code_ref: 2b898a72d6fa3c7a038412b6f35b755688615412
+last_synced: 2026-12-15
+code_ref: 6af83fe6f67056d8c7fd36fd1e59eb225a5ae750
 code_index:
   "p1-session-sync":
+    - internal/sessionmaterialize/
+    - internal/t3code/
     - cmd/agentsview/session_sync.go
     - internal/sync/
     - internal/parser/
@@ -23,6 +25,7 @@ code_index:
     - internal/vector/
     - cmd/agentsview/embeddings.go
   "p4-analytics-usage":
+    - internal/xaiusage/
     - internal/activity/
     - internal/usagefacts/
     - internal/pricing/

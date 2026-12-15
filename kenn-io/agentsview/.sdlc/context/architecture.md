@@ -65,6 +65,8 @@
 | Image text (internal/imagetext) | Extracts and indexes text found inside tool-result images | Go |
 | Git trailers (internal/gittrailer, internal/worktree) | Links commits to sessions and resolves worktree mappings | Go |
 | Session materialize (internal/sessionmaterialize) | Restores a session's original files into a local checkout | Go |
+| T3 Code (internal/t3code) | Maps T3 Code threads to agent sessions by reading its live database | Go, SQLite |
+| xAI usage (internal/xaiusage) | Polls xAI usage endpoints for usage reporting | Go |
 | Artifacts (internal/artifact) | Canonical artifact export, import, store, and folder transport | Go |
 | Config (internal/config) | TOML-based config, env vars, CLI flags | Go, BurntSushi/toml |
 | Telemetry (internal/telemetry) | Anonymous PostHog reporter with env opt-out | Go, PostHog |
