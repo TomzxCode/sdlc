@@ -1,7 +1,7 @@
 agents_ref: bcefe0967bc0261bd07a673beb1619751a673501
 agents_remote: https://github.com/tomzx/agents
-last_synced: 2026-12-15
-code_ref: 6af83fe6f67056d8c7fd36fd1e59eb225a5ae750
+last_synced: 2026-12-21
+code_ref: 389139e43414bc95157f01665a10cef9c1b97054
 code_index:
   "p1-session-sync":
     - internal/sessionmaterialize/
